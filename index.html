@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Sederhana</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .question {
+            margin-bottom: 20px;
+        }
+        .options {
+            margin-left: 20px;
+        }
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #result {
+            text-align: center;
+            font-size: 18px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Quiz Pengetahuan Umum</h1>
+    <form id="quizForm">
+        <div class="question">
+            <p>1. Apa ibu kota Indonesia?</p>
+            <div class="options">
+                <input type="radio" name="q1" value="a"> Jakarta<br>
+                <input type="radio" name="q1" value="b"> Surabaya<br>
+                <input type="radio" name="q1" value="c"> Bandung<br>
+            </div>
+        </div>
+        <div class="question">
+            <p>2. Berapa hasil 2 + 2?</p>
+            <div class="options">
+                <input type="radio" name="q2" value="a"> 3<br>
+                <input type="radio" name="q2" value="b"> 4<br>
+                <input type="radio" name="q2" value="c"> 5<br>
+            </div>
+        </div>
+        <div class="question">
+            <p>3. Planet terdekat dari Matahari adalah?</p>
+            <div class="options">
+                <input type="radio" name="q3" value="a"> Venus<br>
+                <input type="radio" name="q3" value="b"> Merkurius<br>
+                <input type="radio" name="q3" value="c"> Bumi<br>
+            </div>
+        </div>
+        <button type="button" onclick="checkAnswers()">Kirim Jawaban</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+        function checkAnswers() {
+            let score = 0;
+            const answers = {
+                q1: 'a', // Jakarta
+                q2: 'b', // 4
+                q3: 'b'  // Merkurius
+            };
+
+            for (let q in answers) {
+                const selected = document.querySelector(`input[name="${q}"]:checked`);
+                if (selected && selected.value === answers[q]) {
+                    score++;
+                }
+            }
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `Skor Anda: ${score} dari 3. ${score === 3 ? 'Sempurna!' : 'Coba lagi!'}`;
+        }
+    </script>
+</body>
+</html>
+  </html>
